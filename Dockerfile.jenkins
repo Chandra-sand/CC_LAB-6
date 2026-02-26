@@ -1,6 +1,10 @@
 FROM jenkins/jenkins:lts
 
 USER root
-RUN apt-get update && apt-get install -y     docker.io     make     g++     curl
+
+RUN apt-get update && \
+    apt-get install -y curl && \
+    curl -fsSL https://get.docker.com | sh && \
+    apt-get clean
 
 USER jenkins
